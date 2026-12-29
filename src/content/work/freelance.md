@@ -1,5 +1,5 @@
 ---
-company: "Consultor Backend Freelance"
+company: "Desarrollador Backend Freelance"
 role: "Senior Backend Developer"
 dateStart: "2026-02-01"
 dateEnd: "Actualidad"

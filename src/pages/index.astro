@@ -9,7 +9,7 @@ import MeteorShower from "@components/MeteorShower.astro"
 const projects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3)
+  .slice(0, 4)
 
 const stackGroups = [
   {
@@ -122,7 +122,7 @@ const calendlyUrl = "https://calendly.com/hernan-cappa-dev/30min"
             Trabajo principalmente con <strong>Java, Kotlin, Python y Go</strong>, y disfruto acompañar equipos mediante mentoring, code reviews y definición técnica.
           </p>
           <p>
-            Actualmente trabajo como <strong>Consultor Backend Freelance</strong> diseñando servicios, integraciones y arquitecturas escalables adaptadas a cada proyecto. Podés explorar mi trayectoria completa en <a href="/work" class="underline underline-offset-2">Experiencia</a>.
+            Actualmente trabajo como <strong>Desarrollador Backend Freelance</strong> diseñando servicios, integraciones y arquitecturas escalables adaptadas a cada proyecto. Podés explorar mi trayectoria completa en <a href="/work" class="underline underline-offset-2">Experiencia</a>.
           </p>
         </article>
       </section>
