@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
 import ArrowCard from "@components/ArrowCard"
-import { SITE, SOCIALS } from "@consts"
+import { SITE, SOCIALS, CALENDLY_URL } from "@consts"
 import TwinklingStars from "@components/TwinklingStars.astro"
 import MeteorShower from "@components/MeteorShower.astro"
 
@@ -34,7 +34,7 @@ const stackGroups = [
   },
 ]
 
-const calendlyUrl = "https://calendly.com/hernan-cappa-dev/30min"
+const calendlyOnClick = `if (typeof Calendly !== 'undefined') { Calendly.initPopupWidget({url: '${CALENDLY_URL}'}); return false; }`
 ---
 
 <PageLayout title="Inicio" description={SITE.DESCRIPTION}>
@@ -86,10 +86,10 @@ const calendlyUrl = "https://calendly.com/hernan-cappa-dev/30min"
           </p>
           <div id="ctaButtons" class="animated flex flex-wrap gap-4 justify-center mt-6">
             <a
-              href={calendlyUrl}
+              href={CALENDLY_URL}
               target="_blank"
               rel="noopener"
-              onclick="if (typeof Calendly !== 'undefined') { Calendly.initPopupWidget({url: 'https://calendly.com/hernan-cappa-dev/30min'}); return false; }"
+              onclick={calendlyOnClick}
               class="py-2.5 px-5 rounded truncate text-xs md:text-sm lg:text-base font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend cursor-pointer"
             >
               Agendar llamada (30 min)
@@ -186,10 +186,10 @@ const calendlyUrl = "https://calendly.com/hernan-cappa-dev/30min"
           </p>
           <div class="pt-1">
             <a
-              href={calendlyUrl}
+              href={CALENDLY_URL}
               target="_blank"
               rel="noopener"
-              onclick="if (typeof Calendly !== 'undefined') { Calendly.initPopupWidget({url: 'https://calendly.com/hernan-cappa-dev/30min'}); return false; }"
+              onclick={calendlyOnClick}
               class="inline-flex items-center py-2 px-4 rounded text-xs md:text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend cursor-pointer"
             >
               Agendar llamada (30 min)

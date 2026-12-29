@@ -1,6 +1,8 @@
 import type { Site, Page, Links, Socials } from "@types"
 
 // Global
+export const CALENDLY_URL = "https://calendly.com/hernan-cappa-dev/projects"
+
 export const SITE: Site = {
   TITLE: "Hernán Cappa",
   DESCRIPTION:
@@ -72,6 +74,6 @@ export const SOCIALS: Socials = [
     NAME: "Calendly",
     ICON: "calendly",
     TEXT: "Agendar llamada (30 min)",
-    HREF: "https://calendly.com/hernan-cappa-dev/30min",
+    HREF: CALENDLY_URL,
   },
 ]
