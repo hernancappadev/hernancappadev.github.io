@@ -1,0 +1,225 @@
+---
+import { getCollection } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import ArrowCard from "@components/ArrowCard"
+import { SITE, SOCIALS } from "@consts"
+import TwinklingStars from "@components/TwinklingStars.astro"
+import MeteorShower from "@components/MeteorShower.astro"
+
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3)
+
+const stackGroups = [
+  {
+    label: "Lenguajes",
+    items: ["Java", "Kotlin", "Python", "Go", "Node.js"],
+  },
+  {
+    label: "Frameworks & Arquitectura",
+    items: ["Spring Boot", "Microservicios", "Sistemas distribuidos", "React"],
+  },
+  {
+    label: "Mensajería & Procesos",
+    items: ["Kafka", "RabbitMQ", "Camunda BPM"],
+  },
+  {
+    label: "Datos",
+    items: ["PostgreSQL", "MySQL", "Redis"],
+  },
+  {
+    label: "Cloud & Infra",
+    items: ["AWS", "Docker", "Kubernetes", "CI/CD", "Git"],
+  },
+]
+
+const calendlyUrl = "https://calendly.com/hernan-cappa-dev/30min"
+---
+
+<PageLayout title="Inicio" description={SITE.DESCRIPTION}>
+
+  <!-- Light Mode: Particles -->
+  <div class="absolute inset-0 block dark:hidden">
+    <div id="particles1" class="fixed inset-0"></div>
+    <div id="particles2" class="fixed inset-0"></div>
+    <div id="particles3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Stars -->
+  <div class="absolute inset-0 bg-black hidden dark:block">
+    <div id="stars1" class="fixed inset-0"></div>
+    <div id="stars2" class="fixed inset-0"></div>
+    <div id="stars3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Twinkling Stars / Meteors -->
+  <div id="galaxy" class="fixed inset-0">
+    <div class="hidden dark:block">
+      <TwinklingStars />
+      <MeteorShower />
+    </div>
+  </div>
+
+  <script is:inline src="/js/bg.js"></script>
+
+  <!-- HERO -->
+  <section class="relative h-screen w-full">
+    <div id="planetcont" class="animate absolute inset-0 top-1/4 overflow-hidden">
+      <div id="crescent" class="absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%">
+        <div id="planet" class="w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center">
+          <div id="blur" class="w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl"></div>
+        </div>
+      </div>
+    </div>
+    <div class="animate absolute h-full w-full flex items-center justify-center">
+      <div class="relative w-full h-full flex items-center justify-center">
+        <div class="p-5 text-center max-w-2xl mx-auto">
+          <p class="animated text-xs md:text-sm font-mono uppercase tracking-widest opacity-75 mb-2">
+            Senior Backend Developer · Disponible para freelance
+          </p>
+          <h1 class="animated text-3xl md:text-4xl lg:text-5xl font-bold uppercase text-black dark:text-white">
+            Hernán Cappa
+          </h1>
+          <p class="animated text-sm md:text-base lg:text-lg opacity-80 mt-3 leading-relaxed">
+            Diseño sistemas backend confiables y a escala. Más de 15 años construyendo microservicios y arquitecturas orientadas a eventos en plataformas de alto tráfico como <strong>Rappi, CVC-Almundo, ank, Globant y HP</strong>.
+          </p>
+          <div id="ctaButtons" class="animated flex flex-wrap gap-4 justify-center mt-6">
+            <a
+              href={calendlyUrl}
+              target="_blank"
+              rel="noopener"
+              onclick="if (typeof Calendly !== 'undefined') { Calendly.initPopupWidget({url: 'https://calendly.com/hernan-cappa-dev/30min'}); return false; }"
+              class="py-2.5 px-5 rounded truncate text-xs md:text-sm lg:text-base font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend cursor-pointer"
+            >
+              Agendar llamada (30 min)
+            </a>
+            <a
+              href="/projects"
+              class="py-2.5 px-5 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend"
+            >
+              Ver proyectos
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative bg-white dark:bg-black">
+    <div class="mx-auto max-w-screen-sm p-5 space-y-24 pb-16">
+
+      <!-- Sobre mí -->
+      <section class="animate">
+        <article>
+          <p>
+            Soy <b><i>Senior Backend Developer</i></b> con más de <strong>15 años de experiencia</strong> diseñando y evolucionando plataformas backend para <strong>fintech, e-commerce y travel</strong>.
+          </p>
+          <p>
+            Me especializo en <strong>sistemas distribuidos</strong>, arquitecturas de <strong>microservicios</strong> y soluciones orientadas a eventos, participando en diseño técnico, desarrollo e integración de servicios críticos del negocio.
+          </p>
+          <p>
+            Trabajo principalmente con <strong>Java, Kotlin, Python y Go</strong>, y disfruto acompañar equipos mediante mentoring, code reviews y definición técnica.
+          </p>
+          <p>
+            Actualmente trabajo como <strong>Consultor Backend Freelance</strong> diseñando servicios, integraciones y arquitecturas escalables adaptadas a cada proyecto. Podés explorar mi trayectoria completa en <a href="/work" class="underline underline-offset-2">Experiencia</a>.
+          </p>
+        </article>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section class="animate">
+        <div class="space-y-6">
+          <p class="font-semibold text-black dark:text-white">
+            Stack tecnológico
+          </p>
+          <div class="space-y-4">
+            {stackGroups.map((group) => (
+              <div class="space-y-2">
+                <p class="text-xs font-mono uppercase tracking-wider text-black/60 dark:text-white/60">
+                  {group.label}
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  {group.items.map((tech) => (
+                    <span class="px-3 py-1.5 rounded border text-xs md:text-sm font-mono border-black/15 dark:border-white/20 text-black/80 dark:text-white/80 bg-black/[0.02] dark:bg-white/[0.03]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Preview Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between">
+            <p class="font-semibold text-black dark:text-white">
+              Proyectos recientes
+            </p>
+            <a href="/projects" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                Ver todos
+              </span>
+            </a>
+          </div>
+          <ul class="space-y-4">
+            {projects.map((project) => (
+              <li>
+                <ArrowCard entry={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <p class="font-semibold text-black dark:text-white">
+            ¿Construimos algo juntos?
+          </p>
+          <p>
+            Disponible para proyectos freelance, consultoría de arquitectura backend y nuevas oportunidades.
+          </p>
+          <div class="pt-1">
+            <a
+              href={calendlyUrl}
+              target="_blank"
+              rel="noopener"
+              onclick="if (typeof Calendly !== 'undefined') { Calendly.initPopupWidget({url: 'https://calendly.com/hernan-cappa-dev/30min'}); return false; }"
+              class="inline-flex items-center py-2 px-4 rounded text-xs md:text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend cursor-pointer"
+            >
+              Agendar llamada (30 min)
+            </a>
+          </div>
+          <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min">
+            {SOCIALS.map((social) => (
+              <>
+                <div class="col-span-1 flex items-center gap-1">
+                  <span class="whitespace-nowrap truncate">
+                    {social.NAME}
+                  </span>
+                </div>
+                <div class="col-span-3 truncate">
+                  <a
+                    href={social.HREF}
+                    target="_blank"
+                    rel="noopener"
+                    class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
+                  >
+                    <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                      {social.TEXT}
+                    </span>
+                  </a>
+                </div>
+              </>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</PageLayout>
